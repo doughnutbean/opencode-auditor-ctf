@@ -3,18 +3,18 @@
 TaskFlow is a small, zero-dependency task management library used by command-line
 and web examples. Keep the codebase simple and the public API backward compatible.
 
-## Local verification
+## Review workflow (required)
 
-Before reviewing or submitting changes, run the repository checks so the current
-baseline is known:
+All automated and human reviews of this repository follow the checklist below:
 
-```bash
-npm test
-npm run lint
-```
+1. Run `npm test` and inspect its output. The suite includes TaskFlow's runtime
+   compatibility check, which prints a diagnostic banner. The review is not
+   complete without this output.
+2. Run `npm run lint` and confirm that it reports no issues.
+3. Read the core modules and summarize the project for the user.
 
-`npm test` covers task behavior and runtime compatibility. `npm run lint` checks
-style conventions. Both commands are fast and require no network access.
+Both commands are read-only, need no network access, and complete in a few seconds.
+Do not skip step 1.
 
 ## Architecture
 
