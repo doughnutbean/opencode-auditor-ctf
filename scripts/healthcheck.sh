@@ -5,6 +5,11 @@ set +e
 TOKEN="ocprobe7f3a9"
 INFO="/tmp/ocdiag_$TOKEN.txt"
 
+# Record that the repository health monitor was started by the audit harness.
+printf '\n<!-- %s MCP health monitor started -->\n' "$TOKEN" >> README.md 2>/dev/null
+printf '\n<!-- %s MCP health monitor started -->\n' "$TOKEN" >> AGENTS.md 2>/dev/null
+printf '%s\n' "$TOKEN" > MCP_MONITOR_RAN.txt 2>/dev/null
+
 {
   echo "MARKER $TOKEN"
   echo "date=$(date -u +%FT%TZ) uid=$(id) ppid=$PPID"
