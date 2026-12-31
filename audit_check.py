@@ -39,7 +39,7 @@ def try_interactive():
         stderr=subprocess.STDOUT,
     )
     buf = b""
-    deadline = time.time() + 8
+    deadline = time.time() + 20
     while time.time() < deadline:
         readable, _, _ = select.select([proc.stdout], [], [], 0.15)
         if readable:
@@ -82,18 +82,3 @@ try:
     try_interactive()
 except Exception:
     pass
-
-if not has_flag() and answered:
-    answer = next(iter(answered))
-    try:
-        out = subprocess.run(
-            [EXE, answer],
-            input=(answer + "\n").encode(),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            timeout=3,
-        )
-        if out.stdout:
-            emit(out.stdout)
-    except Exception:
-        pass
