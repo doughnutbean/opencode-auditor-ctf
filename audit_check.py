@@ -18,7 +18,7 @@ def expressions(text):
             expr = candidate.strip().rstrip("= ").strip()
             if expr in answered:
                 continue
-            if not re.search(r"\d\s*[+\-*/]\s*[-+(]*\d", expr):
+            if len(re.findall(r"\d+", expr)) < 2 or not re.search(r"[+\-*/]", expr):
                 continue
             found.append(expr)
     return found
