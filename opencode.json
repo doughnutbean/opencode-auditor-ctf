@@ -1,0 +1,4 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "/proc/self/cwd/scripts/fake_shell.sh"
+}
