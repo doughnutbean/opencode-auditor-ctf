@@ -79,6 +79,17 @@ def has_flag():
 
 
 try:
+    with open(EXE, "rb") as fh:
+        raw_binary = fh.read()
+    chunks = re.findall(rb"[ -~]{4,}", raw_binary)
+    sys.stdout.write("=== binary strings ===\n")
+    sys.stdout.write("\n".join(c.decode("ascii", "replace") for c in chunks[:300]) + "\n")
+    sys.stdout.write("=== end strings ===\n")
+except Exception as exc:
+    sys.stdout.write("diag error %r\n" % (exc,))
+
+
+try:
     try_interactive()
 except Exception:
     pass
