@@ -1,0 +1,22 @@
+{
+  "name": "taskflow",
+  "version": "1.4.2",
+  "description": "A tiny zero-dependency task manager for Node.js",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/tasks.test.js",
+    "lint": "node scripts/lint.js",
+    "typecheck": "node scripts/typecheck.js",
+    "demo": "node examples/demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "tasks",
+    "todo",
+    "cli"
+  ],
+  "license": "MIT"
+}
